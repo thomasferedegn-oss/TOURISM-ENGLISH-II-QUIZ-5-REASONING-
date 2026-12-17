@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel & Hospitality Grammar Assessment</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    .amharic {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for question navigator */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white font-bold shadow">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Travel & Hospitality Grammar Assessment</h1>
+          <p class="text-xs text-slate-500">Causal Markers &amp; Words Introducing Reasoning &bull; 30 Items (10 Pts)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Required Timer Element -->
+        <div id="timer" style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;" class="bg-red-50 border border-red-200 rounded-xl text-sm sm:text-base hidden"> Time: 15m </div>
+
+        <button id="toggleDashboardBtn" type="button" onclick="openTeacherDashboard()" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          Teacher Dashboard
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Inline Alert/Toast Banner (Replaces alert()) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 transition-all">
+    <span id="toastMessage"></span>
+    <button type="button" onclick="hideToast()" class="text-current opacity-75 hover:opacity-100 font-bold text-lg leading-none">&times;</button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. WELCOME & STUDENT IDENTIFICATION VIEW -->
+    <section id="welcomeView" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-teal-600 p-6 sm:p-8 text-white">
+        <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wide uppercase mb-3">
+          Official Grammar Assessment
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Mastering Causal Markers</h2>
+        <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Choose the best word or phrase (A, B, C, or D) to complete each travel and hospitality sentence.
+          Each item weighs <strong>1/3 point</strong> (total <strong>10.00 points</strong>). Once you select an answer, it is <strong>locked (irreversible)</strong> with instant feedback and bilingual explanations.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Quick Info Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xl font-bold text-indigo-600">30 Items</div>
+            <div class="text-xs text-slate-500 font-medium">1/3 pt each &bull; 10 pts total</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xl font-bold text-red-600">15 Minutes</div>
+            <div class="text-xs text-slate-500 font-medium">Auto-submits on timeout</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xl font-bold text-teal-600">EN / አማርኛ</div>
+            <div class="text-xs text-slate-500 font-medium">British Narrator &amp; Explanations</div>
+          </div>
+        </div>
+
+        <!-- Identification Form -->
+        <form id="startForm" onsubmit="startQuiz(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+              <input id="studentName" type="text" required placeholder="e.g., Abebe Kebede" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" />
+            </div>
+            <div>
+              <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1.5">Student ID Number <span class="text-red-500">*</span></label>
+              <input id="studentId" type="text" required placeholder="e.g., TH-2026-042" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition uppercase" />
+            </div>
+          </div>
+
+          <div id="duplicateWarning" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2.5">
+            <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <div>
+              <strong class="font-bold">Access Denied:</strong> This Student ID has already completed the assessment. Each ID is permitted only one attempt.
+            </div>
+          </div>
+
+          <!-- Voice Narrator Check -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+            <div class="flex items-center gap-2.5 text-sm text-indigo-900">
+              <span class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="font-semibold">Dedicated British Narrator Ready</div>
+                <div id="voiceStatus" class="text-xs text-indigo-700">Automatically selects a British English female voice.</div>
+              </div>
+            </div>
+            <button type="button" onclick="testBritishVoice()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+              Test Voice
+            </button>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <span>Start Assessment</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ VIEW -->
+    <section id="quizView" class="hidden space-y-5 fade-in">
+      <!-- Progress & Info Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-2.5">
+          <div class="font-semibold text-slate-700">
+            Student: <span id="displayStudentName" class="text-indigo-700"></span>
+            <span class="text-slate-400 mx-1">|</span>
+            ID: <span id="displayStudentId" class="font-mono text-slate-600"></span>
+          </div>
+          <div class="font-bold text-slate-700">
+            Question <span id="currentQNum" class="text-indigo-600">1</span> / 30
+            <span class="text-slate-400 mx-1">&bull;</span>
+            Answered: <span id="answeredCount" class="text-teal-600">0</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-teal-500 transition-all duration-300" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">
+            Category
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="narrateCurrentQuestion()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+              </svg>
+              Listen (UK)
+            </button>
+            <button type="button" onclick="stopNarration()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition" title="Stop Audio">
+              Stop
+            </button>
+          </div>
+        </div>
+
+        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+          Loading question...
+        </h3>
+
+        <!-- Clickable Option Buttons -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border transition-all fade-in space-y-3">
+          <div id="feedbackHeader" class="flex items-center gap-2 font-bold text-base"></div>
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200/80">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">English Explanation</div>
+              <p id="explanationEn" class="text-slate-800"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/80 border border-slate-200/80 amharic">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">የአማርኛ ማብራሪያ</div>
+              <p id="explanationAm" class="text-slate-800"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button id="backBtn" type="button" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Back
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="skipBtn" type="button" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-sm transition">
+              Skip / Next
+            </button>
+            <button id="submitBtn" type="button" onclick="submitQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center gap-1.5">
+              Submit Quiz
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Jump Palette -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Jump to Question</span>
+          <div class="flex items-center gap-3 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Unanswered</span>
+          </div>
+        </div>
+        <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5">
+          <!-- Buttons 1-30 injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS VIEW -->
+    <section id="resultsView" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden fade-in">
+      <div class="bg-gradient-to-r from-indigo-700 to-teal-600 p-6 sm:p-8 text-white text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/20 backdrop-blur mb-3">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Assessment Completed!</h2>
+        <p class="text-indigo-100 text-sm mt-1">Your results have been automatically graded and saved.</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">Score (10 Pts)</div>
+            <div id="resScore" class="text-2xl font-extrabold text-indigo-900 mt-1">0.00 / 10</div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-xs font-semibold text-emerald-600 uppercase">Correct</div>
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-900 mt-1">0 / 30</div>
+          </div>
+          <div class="p-4 rounded-xl bg-red-50 border border-red-100">
+            <div class="text-xs font-semibold text-red-600 uppercase">Wrong</div>
+            <div id="resWrong" class="text-2xl font-extrabold text-red-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-600 uppercase">Percentage</div>
+            <div id="resPercent" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm space-y-1">
+          <div><span class="font-semibold text-slate-600">Student Name:</span> <span id="resName" class="font-bold text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-600">Student ID:</span> <span id="resId" class="font-mono font-bold text-slate-900"></span></div>
+          <div><span class="font-semibold text-slate-600">Date &amp; Time:</span> <span id="resDate" class="text-slate-800"></span></div>
+        </div>
+
+        <!-- Email Submission & Actions -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a id="emailResultBtn" href="#" class="flex-1 py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center shadow transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            Send Score to Teacher (mesayferedegn2@gmail.com)
+          </a>
+          <button type="button" onclick="openTeacherDashboard()" class="py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm border border-slate-300 transition">
+            View Teacher Dashboard
+          </button>
+        </div>
+
+        <button type="button" onclick="copyReportToClipboard()" class="w-full py-2.5 rounded-xl border border-dashed border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">
+          Copy Score Summary to Clipboard
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. TEACHER DASHBOARD MODAL / VIEW -->
+    <section id="teacherDashboardView" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden fade-in">
+      <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Teacher Results Dashboard</h2>
+          <p class="text-xs text-slate-500">All student submissions saved in this browser &bull; Target email: mesayferedegn2@gmail.com</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportResultsCSV()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition">
+            Export CSV
+          </button>
+          <button type="button" onclick="closeTeacherDashboard()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold transition">
+            Back
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th class="py-3 px-3">Date</th>
+              <th class="py-3 px-3">Full Name</th>
+              <th class="py-3 px-3">ID Number</th>
+              <th class="py-3 px-3">Correct / 30</th>
+              <th class="py-3 px-3">Score (/ 10)</th>
+              <th class="py-3 px-3">%</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody" class="divide-y divide-slate-100">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+        <div id="emptyDashboardMsg" class="hidden py-10 text-center text-slate-400 text-sm">
+          No student submissions recorded yet.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-5 text-xs text-slate-400">
+    Travel &amp; Hospitality Grammar Assessment &bull; Auto-Graded Interactive Module
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 30-QUESTION DATASET WITH BILINGUAL EXPLANATIONS
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        num: 1,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "The eco-lodge is completely self-sustaining ____________ it generates all its electricity from solar panels.",
+        options: { A: "because of", B: "due to", C: "inasmuch as", D: "owing to" },
+        answer: "C",
+        en: "Correct answer: C) inasmuch as. It is a subordinating conjunction followed by a full clause ('it generates...'). 'Because of', 'due to', and 'owing to' are prepositions that require a noun phrase.",
+        am: "ትክክለኛው መልስ C) inasmuch as ነው። ከኋላው ሙሉ ዓረፍተ ነገር (clause) የሚከተለው ተጣማሪ መስተፃምር ነው። 'Because of'፣ 'due to' እና 'owing to' ስም (noun phrase) ብቻ ይፈልጋሉ።"
+      },
+      {
+        num: 2,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "The boutique hotel received a five-star hospitality award ____________ its attentive concierge team.",
+        options: { A: "as", B: "for", C: "seeing that", D: "thanks to" },
+        answer: "D",
+        en: "Correct answer: D) thanks to. It is followed by a noun phrase ('its attentive concierge team') and expresses a positive cause. 'As', 'for', and 'seeing that' require a clause.",
+        am: "ትክክለኛው መልስ D) thanks to ነው። በአዎንታዊ ምክንያት ከስም (noun phrase) ጋር ይገባል። 'As'፣ 'for' እና 'seeing that' ሙሉ ዓረፍተ ነገር ይፈልጋሉ።"
+      },
+      {
+        num: 3,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ the terminal shuttle bus runs every ten minutes, you will not have to wait long.",
+        options: { A: "On account of", B: "As", C: "Due to", D: "Because of" },
+        answer: "B",
+        en: "Correct answer: B) As. It introduces a clause ('the terminal shuttle bus runs...') meaning 'because' or 'since'. The other options require a noun phrase.",
+        am: "ትክክለኛው መልስ B) As ነው። 'ምክንያቱም' በሚል ትርጉም ሙሉ ዓረፍተ ነገር (clause) ያስተዋውቃል። ሌሎቹ አማራጮች ስም ይፈልጋሉ።"
+      },
+      {
+        num: 4,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ you speak fluent Spanish, could you help us negotiate the taxi fare to the terminal?",
+        options: { A: "Since", B: "Because of", C: "Owing to", D: "On account of" },
+        answer: "A",
+        en: "Correct answer: A) Since. It precedes a clause ('you speak fluent Spanish') giving a known reason. The other three are prepositional phrases requiring a noun.",
+        am: "ትክክለኛው መልስ A) Since ነው። የታወቀ ምክንያት ለመስጠት ከሙሉ ዓረፍተ ነገር በፊት ይገባል። ሌሎቹ ሶስቱ ስም ብቻ ይፈልጋሉ።"
+      },
+      {
+        num: 5,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "The mountain pass remains closed to tour buses ____________ heavy snowfall overnight.",
+        options: { A: "on account of", B: "as", C: "because", D: "since" },
+        answer: "A",
+        en: "Correct answer: A) on account of. It is followed by the noun phrase 'heavy snowfall overnight'. 'As', 'because', and 'since' must be followed by a clause.",
+        am: "ትክክለኛው መልስ A) on account of ነው። ከኋላው ስም ('heavy snowfall overnight') ስላለ ትክክለኛው መስተዋድድ ነው። ሌሎቹ ሙሉ ዓረፍተ ነገር ይፈልጋሉ።"
+      },
+      {
+        num: 6,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "We booked an airport lounge pass ____________ our layover in Doha lasted nearly seven hours.",
+        options: { A: "because of", B: "thanks to", C: "due to", D: "because" },
+        answer: "D",
+        en: "Correct answer: D) because. It introduces the full clause 'our layover in Doha lasted nearly seven hours'. The other options take noun phrases.",
+        am: "ትክክለኛው መልስ D) because ነው። ከኋላው ሙሉ ዓረፍተ ነገር ('our layover in Doha lasted...') ስላለ ተገቢው መስተፃምር ነው።"
+      },
+      {
+        num: 7,
+        category: "Coordinating Connector (+ Clause)",
+        text: "Guests were asked to vacate the pool area immediately, ____________ lightning had been spotted nearby.",
+        options: { A: "out of", B: "owing to", C: "due to", D: "for" },
+        answer: "D",
+        en: "Correct answer: D) for. After a comma, 'for' acts as a formal coordinating conjunction meaning 'because' and introduces a full clause.",
+        am: "ትክክለኛው መልስ D) for ነው። ከኮማ በኋላ 'ምክንያቱም' በሚል ትርጉም ሙሉ ዓረፍተ ነገር ለማያያዝ ያገለግላል።"
+      },
+      {
+        num: 8,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "Frequent flyers enjoy priority boarding ____________ their elite loyalty tier membership.",
+        options: { A: "by virtue of", B: "because", C: "given that", D: "as" },
+        answer: "A",
+        en: "Correct answer: A) by virtue of. It means 'because of (a right, status, or quality)' and is followed by a noun phrase.",
+        am: "ትክክለኛው መልስ A) by virtue of ነው። 'በደረጃው/በመብቱ ምክንያት' ለማለት ከስም (noun phrase) ጋር ይገባል።"
+      },
+      {
+        num: 9,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ the local currency dropped in value, luxury resorts became much more affordable for foreign visitors.",
+        options: { A: "Due to", B: "On account of", C: "Seeing as", D: "Because of" },
+        answer: "C",
+        en: "Correct answer: C) Seeing as. It is a conjunction introducing a clause ('the local currency dropped in value'). The other options are prepositions.",
+        am: "ትክክለኛው መልስ C) Seeing as ነው። ሙሉ ዓረፍተ ነገርን ('the local currency dropped...') ስለሚያስተዋውቅ ትክክለኛ መስተፃምር ነው።"
+      },
+      {
+        num: 10,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ you have already checked in online, you can proceed directly to the baggage drop counter.",
+        options: { A: "Due to", B: "Since", C: "Owing to", D: "Because of" },
+        answer: "B",
+        en: "Correct answer: B) Since. It precedes a clause ('you have already checked in online') expressing a known fact/reason.",
+        am: "ትክክለኛው መልስ B) Since ነው። የታወቀ እውነታን ከሙሉ ዓረፍተ ነገር ጋር ለማስተዋወቅ ያገለግላል።"
+      },
+      {
+        num: 11,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "Travel insurance is essential ____________ it protects tourists against unexpected medical emergencies abroad.",
+        options: { A: "because of", B: "owing to", C: "insofar as", D: "due to" },
+        answer: "C",
+        en: "Correct answer: C) insofar as. It introduces a clause ('it protects tourists...') meaning 'to the extent that' or 'because'.",
+        am: "ትክክለኛው መልስ C) insofar as ነው። ሙሉ ዓረፍተ ነገር (clause) ስለሚከተለው ትክክለኛው ምርጫ ነው።"
+      },
+      {
+        num: 12,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "The guided museum tour was canceled ____________ the curator fell ill unexpectedly.",
+        options: { A: "due to", B: "because", C: "owing to", D: "because of" },
+        answer: "B",
+        en: "Correct answer: B) because. It is followed by a subject + verb clause ('the curator fell ill unexpectedly').",
+        am: "ትክክለኛው መልስ B) because ነው። ባለቤትና ግስ ያለው ሙሉ ዓረፍተ ነገር ('the curator fell ill') ስለሚከተለው ትክክል ነው።"
+      },
+      {
+        num: 13,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "Our safari jeep had to turn back early ____________ a fallen acacia tree blocking the dirt track.",
+        options: { A: "due to", B: "for", C: "since", D: "because" },
+        answer: "A",
+        en: "Correct answer: A) due to. It takes the noun phrase 'a fallen acacia tree blocking the dirt track'.",
+        am: "ትክክለኛው መልስ A) due to ነው። ከኋላው ስም ('a fallen acacia tree...') ስላለ ተገቢው መስተዋድድ ነው።"
+      },
+      {
+        num: 14,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "____________ the high altitude of Cusco, many visitors experience mild dizziness on their first day.",
+        options: { A: "On account of", B: "Since", C: "Because", D: "Seeing that" },
+        answer: "A",
+        en: "Correct answer: A) On account of. It introduces the noun phrase 'the high altitude of Cusco'.",
+        am: "ትክክለኛው መልስ A) On account of ነው። ስም ('the high altitude of Cusco') ከኋላው ስላለ ትክክለኛው አማራጭ ነው።"
+      },
+      {
+        num: 15,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ the cruise ship could not dock at the island, passengers were offered a full shore excursion refund.",
+        options: { A: "Due to", B: "On account of", C: "Out of", D: "As" },
+        answer: "D",
+        en: "Correct answer: D) As. It is a conjunction introducing the clause 'the cruise ship could not dock at the island'.",
+        am: "ትክክለኛው መልስ D) As ነው። ሙሉ ዓረፍተ ነገር ('the cruise ship could not dock...') ስለሚከተለው ተገቢ መስተፃምር ነው።"
+      },
+      {
+        num: 16,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ all window seats were already reserved, the gate agent assigned us two aisle seats together.",
+        options: { A: "Due to", B: "Owing to", C: "Because of", D: "Seeing that" },
+        answer: "D",
+        en: "Correct answer: D) Seeing that. It introduces a full clause ('all window seats were already reserved').",
+        am: "ትክክለኛው መልስ D) Seeing that ነው። ከኋላው ሙሉ ዓረፍተ ነገር (clause) ስላለ ትክክለኛው ምርጫ ነው።"
+      },
+      {
+        num: 17,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "The historic city center is closed to private vehicles ____________ a major international marathon.",
+        options: { A: "since", B: "because of", C: "because", D: "for" },
+        answer: "B",
+        en: "Correct answer: B) because of. It is followed by the noun phrase 'a major international marathon'.",
+        am: "ትክክለኛው መልስ B) because of ነው። ከስም ('a major international marathon') ጋር የሚገባ መስተዋድድ ነው።"
+      },
+      {
+        num: 18,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "The airline upgraded the elderly couple to first class ____________ pure kindness after learning it was their 50th anniversary.",
+        options: { A: "since", B: "because", C: "out of", D: "given that" },
+        answer: "C",
+        en: "Correct answer: C) out of. It expresses motivation/emotion followed by a noun ('out of pure kindness').",
+        am: "ትክክለኛው መልስ C) out of ነው። ስሜትን ወይም ተነሳሽነትን (out of pure kindness) ለመግለጽ ከስም ጋር ይገባል።"
+      },
+      {
+        num: 19,
+        category: "Explanatory Connector",
+        text: "The reason we chose a boutique riad in Marrakech ____________ we wanted an authentic cultural experience.",
+        options: { A: "because of", B: "due to", C: "owing to", D: "is that" },
+        answer: "D",
+        en: "Correct answer: D) is that. Standard English structure uses 'The reason ... is that + clause' to avoid redundancy.",
+        am: "ትክክለኛው መልስ D) is that ነው። በእንግሊዝኛ ሰዋሰው 'The reason ... is that' የሚለው ትክክለኛው አወቃቀር ነው።"
+      },
+      {
+        num: 20,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "Coastal ferry services were suspended ____________ rough sea conditions in the strait.",
+        options: { A: "since", B: "owing to", C: "for", D: "as" },
+        answer: "B",
+        en: "Correct answer: B) owing to. It precedes the noun phrase 'rough sea conditions in the strait'.",
+        am: "ትክክለኛው መልስ B) owing to ነው። ከስም ('rough sea conditions') ጋር የሚገባ መስተዋድድ ነው።"
+      },
+      {
+        num: 21,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "Visa-free entry is granted to diplomatic travelers ____________ their official government status.",
+        options: { A: "since", B: "seeing as", C: "by virtue of", D: "because" },
+        answer: "C",
+        en: "Correct answer: C) by virtue of. It introduces the noun phrase 'their official government status'.",
+        am: "ትክክለኛው መልስ C) by virtue of ነው። 'በይፋዊ የመንግስት ደረጃቸው ምክንያት' ለማለት ከስም ጋር ይገባል።"
+      },
+      {
+        num: 22,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ the hotel overbooked its oceanfront suites, we were relocated to a sister resort free of charge.",
+        options: { A: "Because of", B: "Due to", C: "Given that", D: "As a result of" },
+        answer: "C",
+        en: "Correct answer: C) Given that. It precedes a clause ('the hotel overbooked its oceanfront suites').",
+        am: "ትክክለኛው መልስ C) Given that ነው። ሙሉ ዓረፍተ ነገር (clause) ከኋላው ስላለ ትክክለኛው ምርጫ ነው።"
+      },
+      {
+        num: 23,
+        category: "Explanatory Connector",
+        text: "The main reason we use refillable glass carafes ____________ we aim to eliminate plastic waste on the island.",
+        options: { A: "due to", B: "because of", C: "owing to", D: "is that" },
+        answer: "D",
+        en: "Correct answer: D) is that. With 'The main reason ...', use 'is that' followed by a clause.",
+        am: "ትክክለኛው መልስ D) is that ነው። 'The main reason...' ከሚለው ጋር 'is that' መጠቀም ትክክለኛው ሰዋሰው ነው።"
+      },
+      {
+        num: 24,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "The international flight to Tokyo was delayed by three hours ____________ dense fog over the runway.",
+        options: { A: "for", B: "because", C: "because of", D: "since" },
+        answer: "C",
+        en: "Correct answer: C) because of. It introduces the noun phrase 'dense fog over the runway'.",
+        am: "ትክክለኛው መልስ C) because of ነው። ስም ('dense fog over the runway') ስለሚከተለው ተገቢው መስተዋድድ ነው።"
+      },
+      {
+        num: 25,
+        category: "Coordinating Connector (+ Clause)",
+        text: "We decided to book a sleeper train across Europe, ____________ we wanted to save on overnight hotel costs.",
+        options: { A: "for", B: "due to", C: "because of", D: "owing to" },
+        answer: "A",
+        en: "Correct answer: A) for. It acts as a coordinating conjunction after a comma introducing the clause 'we wanted to save...'.",
+        am: "ትክክለኛው መልስ A) for ነው። ከኮማ በኋላ ሙሉ ዓረፍተ ነገር ('we wanted to save...') በምክንያትነት ያያይዛል።"
+      },
+      {
+        num: 26,
+        category: "Subordinating Conjunction (+ Clause)",
+        text: "____________ your passport expires in less than six months, the airline cannot allow you to board.",
+        options: { A: "As a result of", B: "Given that", C: "Because of", D: "Due to" },
+        answer: "B",
+        en: "Correct answer: B) Given that. It precedes a clause ('your passport expires in less than six months').",
+        am: "ትክክለኛው መልስ B) Given that ነው። ከኋላው ሙሉ ዓረፍተ ነገር ('your passport expires...') ስላለ ትክክለኛው መስተፃምር ነው።"
+      },
+      {
+        num: 27,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "All outdoor excursions were canceled ____________ safety concerns following the tropical storm warning.",
+        options: { A: "owing to", B: "since", C: "because", D: "as" },
+        answer: "A",
+        en: "Correct answer: A) owing to. It takes the noun phrase 'safety concerns following the tropical storm warning'.",
+        am: "ትክክለኛው መልስ A) owing to ነው። ከስም ('safety concerns...') ጋር የሚገባ መስተዋድድ ነው።"
+      },
+      {
+        num: 28,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "Many travelers carry a portable power bank ____________ fear that their phone battery will die while navigating.",
+        options: { A: "given that", B: "out of", C: "because", D: "since" },
+        answer: "B",
+        en: "Correct answer: B) out of. 'Out of fear' is a fixed prepositional phrase expressing the motive behind an action.",
+        am: "ትክክለኛው መልስ B) out of ነው። 'በፍርሃት ምክንያት' (out of fear) የሚል ትክክለኛ መስተዋድድ ሀረግ ነው።"
+      },
+      {
+        num: 29,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "Passengers must declare any fresh fruit or agricultural items ____________ strict quarantine regulations.",
+        options: { A: "due to", B: "because", C: "since", D: "as" },
+        answer: "A",
+        en: "Correct answer: A) due to. It precedes the noun phrase 'strict quarantine regulations'.",
+        am: "ትክክለኛው መልስ A) due to ነው። ከስም ('strict quarantine regulations') ጋር የሚገባ ትክክለኛ መስተዋድድ ነው።"
+      },
+      {
+        num: 30,
+        category: "Prepositional Phrase (+ Noun)",
+        text: "The desert expedition succeeded ____________ the experienced local Bedouin guides who knew every dune.",
+        options: { A: "for", B: "thanks to", C: "since", D: "as" },
+        answer: "B",
+        en: "Correct answer: B) thanks to. It expresses a positive reason and is followed by a noun phrase.",
+        am: "ትክክለኛው መልስ B) thanks to ነው። አዎንታዊ ውጤትን ከስም ('the experienced local Bedouin guides') ጋር ያያይዛል።"
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEY = "th_causal_markers_submissions_v1";
+    const TEACHER_EMAIL = "mesayferedegn2@gmail.com";
+    const TOTAL_TIME_SECONDS = 15 * 60; // 15 minutes
+
+    let currentUser = { name: "", id: "" };
+    let currentIndex = 0;
+    let userAnswers = {}; // { [questionNum]: "A"|"B"|"C"|"D" }
+    let timerInterval = null;
+    let timeRemaining = TOTAL_TIME_SECONDS;
+    let lastSubmittedRecord = null;
+    let previousViewBeforeDashboard = "welcomeView";
+
+    // =========================================================================
+    // 3. BRITISH FEMALE NARRATOR (Web Speech API)
+    // =========================================================================
+    let selectedUKVoice = null;
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Prioritize British English female voices
+      const preferredNames = [
+        "Google UK English Female",
+        "Microsoft Libby Online",
+        "Microsoft Sonia Online",
+        "Microsoft Hazel",
+        "Serena",
+        "Kate",
+        "Martha"
+      ];
+
+      for (const pName of preferredNames) {
+        const match = voices.find(v => v.name.includes(pName));
+        if (match) {
+          selectedUKVoice = match;
+          break;
+        }
+      }
+
+      if (!selectedUKVoice) {
+        selectedUKVoice = voices.find(v => v.lang === "en-GB" && /female|woman|libby|sonia|kate|serena|hazel/i.test(v.name));
+      }
+      if (!selectedUKVoice) {
+        selectedUKVoice = voices.find(v => v.lang === "en-GB");
+      }
+      if (!selectedUKVoice) {
+        selectedUKVoice = voices.find(v => v.lang.startsWith("en"));
+      }
+
+      const statusEl = document.getElementById("voiceStatus");
+      if (statusEl && selectedUKVoice) {
+        statusEl.textContent = `Voice: ${selectedUKVoice.name} (${selectedUKVoice.lang})`;
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedUKVoice) {
+        utterance.voice = selectedUKVoice;
+        utterance.lang = selectedUKVoice.lang || "en-GB";
+      } else {
+        utterance.lang = "en-GB";
+      }
+      utterance.rate = 0.95;
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function testBritishVoice() {
+      speakText("Hello! Welcome to the Travel and Hospitality Grammar Assessment. Please read each question carefully.");
+    }
+
+    function narrateCurrentQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const cleanQuestion = q.text.replace(/_{3,}/g, "blank");
+      const speech = `Question ${q.num}. ${cleanQuestion}. Option A: ${q.options.A}. Option B: ${q.options.B}. Option C: ${q.options.C}. Option D: ${q.options.D}.`;
+      speakText(speech);
+    }
+
+    function stopNarration() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    // =========================================================================
+    // 4. STORAGE HELPERS & DUPLICATE ID CHECK
+    // =========================================================================
+    function getSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSubmission(record) {
+      try {
+        const list = getSubmissions();
+        list.push(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast("Could not save to local storage.", "error");
+      }
+    }
+
+    function hasIdTakenQuiz(studentId) {
+      const normalized = studentId.trim().toUpperCase();
+      return getSubmissions().some(r => (r.id || "").trim().toUpperCase() === normalized);
+    }
+
+    // =========================================================================
+    // 5. TOAST NOTIFICATION (No alert/confirm!)
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg, type = "info") {
+      const banner = document.getElementById("toastBanner");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      banner.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center justify-between gap-3 transition-all";
+      if (type === "error") {
+        banner.classList.add("bg-red-600", "text-white", "border-red-700");
+      } else if (type === "success") {
+        banner.classList.add("bg-emerald-600", "text-white", "border-emerald-700");
+      } else {
+        banner.classList.add("bg-slate-900", "text-white", "border-slate-800");
+      }
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 6. QUIZ START & TIMER
+    // =========================================================================
+    function startQuiz(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("studentName").value.trim();
+      const idInput = document.getElementById("studentId").value.trim().toUpperCase();
+      const dupWarn = document.getElementById("duplicateWarning");
+
+      if (!nameInput || !idInput) {
+        showToast("Please enter both your Full Name and ID Number.", "error");
+        return;
+      }
+
+      if (hasIdTakenQuiz(idInput)) {
+        dupWarn.classList.remove("hidden");
+        showToast("Access denied: This Student ID has already submitted the quiz.", "error");
+        return;
+      }
+
+      dupWarn.classList.add("hidden");
+      currentUser = { name: nameInput, id: idInput };
+      currentIndex = 0;
+      userAnswers = {};
+      timeRemaining = TOTAL_TIME_SECONDS;
+
+      document.getElementById("displayStudentName").textContent = currentUser.name;
+      document.getElementById("displayStudentId").textContent = currentUser.id;
+
+      document.getElementById("welcomeView").classList.add("hidden");
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("teacherDashboardView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+
+      const timerEl = document.getElementById("timer");
+      timerEl.classList.remove("hidden");
+      updateTimerDisplay();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          showToast("Time is up! Submitting your assessment automatically.", "info");
+          submitQuiz();
+        }
+      }, 1000);
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const timerEl = document.getElementById("timer");
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      timerEl.textContent = ` Time: ${mins}m ${secs < 10 ? "0" : ""}${secs}s `;
+    }
+
+    // =========================================================================
+    // 7. QUESTION RENDERING & INSTANT IRREVERSIBLE FEEDBACK
+    // =========================================================================
+    function buildPalette() {
+      const palette = document.getElementById("questionPalette");
+      palette.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = `palette-btn-${idx}`;
+        btn.textContent = q.num;
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = "h-8 rounded-lg text-xs font-bold border transition bg-slate-100 text-slate-600 border-slate-200 hover:bg-indigo-50";
+        palette.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.getElementById(`palette-btn-${idx}`);
+        if (!btn) return;
+        const ans = userAnswers[q.num];
+        let base = "h-8 rounded-lg text-xs font-bold border transition ";
+        if (ans) {
+          if (ans === q.answer) {
+            base += "bg-emerald-500 text-white border-emerald-600 ";
+          } else {
+            base += "bg-red-500 text-white border-red-600 ";
+          }
+        } else {
+          base += "bg-slate-100 text-slate-600 border-slate-200 hover:bg-indigo-50 ";
+        }
+        if (idx === currentIndex) {
+          base += "ring-2 ring-indigo-600 ring-offset-1 ";
+        }
+        btn.className = base;
+      });
+    }
+
+    function renderQuestion() {
+      stopNarration();
+      const q = QUESTIONS[currentIndex];
+      const chosen = userAnswers[q.num];
+
+      document.getElementById("currentQNum").textContent = q.num;
+      document.getElementById("qCategoryBadge").textContent = q.category;
+      document.getElementById("questionText").textContent = `${q.num}. ${q.text}`;
+
+      const answeredTotal = Object.keys(userAnswers).length;
+      document.getElementById("answeredCount").textContent = answeredTotal;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      const backBtn = document.getElementById("backBtn");
+      backBtn.disabled = currentIndex === 0;
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      Object.entries(q.options).forEach(([key, label]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectOption(key);
+        btn.disabled = Boolean(chosen);
+
+        let style = "p-4 rounded-xl border-2 text-left transition flex items-center gap-3 ";
+        if (!chosen) {
+          style += "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 cursor-pointer ";
+        } else if (key === q.answer) {
+          style += "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold cursor-not-allowed ";
+        } else if (key === chosen && chosen !== q.answer) {
+          style += "bg-red-50 border-red-500 text-red-900 font-semibold cursor-not-allowed ";
+        } else {
+          style += "bg-slate-50 border-slate-200 text-slate-400 cursor-not-allowed opacity-70 ";
+        }
+
+        btn.className = style;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${
+            !chosen
+              ? "bg-slate-100 text-slate-700"
+              : key === q.answer
+              ? "bg-emerald-500 text-white"
+              : key === chosen
+              ? "bg-red-500 text-white"
+              : "bg-slate-200 text-slate-500"
+          }">${key}</span>
+          <span class="text-sm sm:text-base">${label}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      if (chosen) {
+        const isCorrect = chosen === q.answer;
+        feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-red-50", "border-red-200");
+        if (isCorrect) {
+          feedbackBox.classList.add("bg-emerald-50", "border-emerald-200");
+          document.getElementById("feedbackHeader").innerHTML = `<span class="text-emerald-700">✓ Correct! Answer locked (+1/3 pt).</span>`;
+        } else {
+          feedbackBox.classList.add("bg-red-50", "border-red-200");
+          document.getElementById("feedbackHeader").innerHTML = `<span class="text-red-700">✗ Incorrect. Correct answer is <u>${q.answer}) ${q.options[q.answer]}</u> (answer locked).</span>`;
+        }
+        document.getElementById("explanationEn").textContent = q.en;
+        document.getElementById("explanationAm").textContent = q.am;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      updatePalette();
+    }
+
+    function selectOption(optionKey) {
+      const q = QUESTIONS[currentIndex];
+      if (userAnswers[q.num]) return; // Irreversible!
+      userAnswers[q.num] = optionKey;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showToast("You are on the last question. Click Submit Quiz when ready.", "info");
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // 8. SUBMISSION, AUTO-GRADING & EMAIL
+    // =========================================================================
+    function submitQuiz() {
+      stopNarration();
+      clearInterval(timerInterval);
+      document.getElementById("timer").classList.add("hidden");
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      QUESTIONS.forEach(q => {
+        const ans = userAnswers[q.num];
+        if (ans === q.answer) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const scoreOutOf10 = (correctCount * (1 / 3)).toFixed(2);
+      const percent = Math.round((correctCount / QUESTIONS.length) * 100);
+      const dateStr = new Date().toLocaleString();
+
+      const record = {
+        name: currentUser.name,
+        id: currentUser.id,
+        correct: correctCount,
+        wrong: wrongCount,
+        score: scoreOutOf10,
+        percent: percent,
+        date: dateStr
+      };
+
+      lastSubmittedRecord = record;
+      saveSubmission(record);
+
+      // Update Results View
+      document.getElementById("resScore").textContent = `${scoreOutOf10} / 10`;
+      document.getElementById("resCorrect").textContent = `${correctCount} / 30`;
+      document.getElementById("resWrong").textContent = `${wrongCount}`;
+      document.getElementById("resPercent").textContent = `${percent}%`;
+      document.getElementById("resName").textContent = record.name;
+      document.getElementById("resId").textContent = record.id;
+      document.getElementById("resDate").textContent = record.date;
+
+      const emailSubject = encodeURIComponent(`Travel & Hospitality Quiz Score - ${record.name} (${record.id})`);
+      const emailBody = encodeURIComponent(
+        `Hello Teacher,\n\n` +
+        `Please find my Travel & Hospitality Grammar Assessment results below:\n\n` +
+        `Full Name: ${record.name}\n` +
+        `Student ID: ${record.id}\n` +
+        `Correct Answers: ${record.correct} / 30\n` +
+        `Final Score (1/3 pt per item): ${record.score} / 10.00\n` +
+        `Percentage: ${record.percent}%\n` +
+        `Submitted On: ${record.date}\n\n` +
+        `Best regards,\n${record.name}`
+      );
+      document.getElementById("emailResultBtn").href = `mailto:${TEACHER_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
+
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultsView").classList.remove("hidden");
+      showToast("Assessment submitted and graded successfully!", "success");
+    }
+
+    function copyReportToClipboard() {
+      if (!lastSubmittedRecord) return;
+      const r = lastSubmittedRecord;
+      const text = `Travel & Hospitality Grammar Assessment\nName: ${r.name}\nID: ${r.id}\nCorrect: ${r.correct}/30\nScore: ${r.score}/10 (${r.percent}%)\nDate: ${r.date}`;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Score summary copied to clipboard!", "success");
+    }
+
+    // =========================================================================
+    // 9. TEACHER DASHBOARD
+    // =========================================================================
+    function openTeacherDashboard() {
+      ["welcomeView", "quizView", "resultsView"].forEach(id => {
+        if (!document.getElementById(id).classList.contains("hidden")) {
+          previousViewBeforeDashboard = id;
+        }
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      const tbody = document.getElementById("dashboardTableBody");
+      const emptyMsg = document.getElementById("emptyDashboardMsg");
+      const records = getSubmissions().slice().reverse();
+
+      tbody.innerHTML = "";
+      if (records.length === 0) {
+        emptyMsg.classList.remove("hidden");
+      } else {
+        emptyMsg.classList.add("hidden");
+        records.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50 transition";
+          tr.innerHTML = `
+            <td class="py-3 px-3 text-xs text-slate-500 whitespace-nowrap">${r.date}</td>
+            <td class="py-3 px-3 font-semibold text-slate-900">${r.name}</td>
+            <td class="py-3 px-3 font-mono text-slate-700">${r.id}</td>
+            <td class="py-3 px-3 text-slate-700">${r.correct} / 30</td>
+            <td class="py-3 px-3 font-bold text-indigo-700">${r.score}</td>
+            <td class="py-3 px-3 font-semibold ${r.percent >= 50 ? "text-emerald-600" : "text-red-600"}">${r.percent}%</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("teacherDashboardView").classList.remove("hidden");
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById("teacherDashboardView").classList.add("hidden");
+      document.getElementById(previousViewBeforeDashboard).classList.remove("hidden");
+    }
+
+    function exportResultsCSV() {
+      const records = getSubmissions();
+      if (!records.length) {
+        showToast("No results available to export.", "error");
+        return;
+      }
+      const header = "Date,Full Name,Student ID,Correct,Wrong,Score Out of 10,Percentage\n";
+      const rows = records.map(r => `"${r.date}","${r.name}","${r.id}",${r.correct},${r.wrong},${r.score},${r.percent}%`).join("\n");
+      const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "travel_hospitality_quiz_results.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
